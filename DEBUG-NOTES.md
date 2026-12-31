@@ -1,6 +1,6 @@
 # Debug notes
 
-Expected results come from `REQUIREMENTS.md`, worked out before reading `src/`.
+Expected results come from `REQUIREMENTS.md`, not from the code.
 Line numbers refer to the baseline commit, before any fix. On that commit `npm test` was green (8 passed)
 while `npm run demo` showed all three defects, so the green run did not prove the library correct.
 
@@ -18,8 +18,8 @@ while `npm run demo` showed all three defects, so the green run did not prove th
 - **Error type and message:** `TypeError: Cannot read properties of undefined (reading 'kind')`
 - **First stack-trace frame in our code:** `applyCoupon`, `src/coupons.ts` line 15 (`15:14`), called from
   `src/demo.ts` line 14 (`14:45`).
-- **How the cause was confirmed (VS Code debugger):** breakpoint on `src/coupons.ts` line 15, then `npm run demo`'s
-  file `src/demo.ts` run under the VS Code debugger. In the **Variables** panel:
+- **How the cause was confirmed (VS Code debugger):** breakpoint on `src/coupons.ts` line 15, then
+  `src/demo.ts` started under the VS Code debugger. In the **Variables** panel:
   - first stop: `code = 'SAVE10'`, `coupon = {kind: 'percent', value: 10}`, as expected;
   - after Continue, second stop: `code = 'save10'`, `coupon = undefined`.
 
